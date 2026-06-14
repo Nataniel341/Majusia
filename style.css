@@ -1,0 +1,301 @@
+:root {
+    --main-pink: #ff65a3;
+    --dark-pink: #ff3385;
+    --light-pink: #ffe3ed;
+    --glass-bg: rgba(255, 255, 255, 0.78);
+    --text-color: #4a1525;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #ffe3ed 0%, #ffb3d1 50%, #ff80b3 100%);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#hearts-background {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* --- DEKORACJE: BALONY W KSZTAŁCIE SERC --- */
+.balloon-container {
+    position: absolute;
+    bottom: -10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+    animation: floatUpBalloon 15s linear infinite;
+}
+
+.left-balloon { left: 8%; animation-delay: 0s; }
+.right-balloon { right: 8%; animation-delay: 3s; }
+
+.balloon {
+    font-size: 4rem;
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.15));
+    animation: balloonSway 3s ease-in-out infinite alternate;
+}
+
+.string {
+    width: 2px;
+    height: 120px;
+    background: rgba(255, 255, 255, 0.6);
+    animation: stringSway 3s ease-in-out infinite alternate;
+    transform-origin: top center;
+}
+
+@keyframes floatUpBalloon {
+    0% { transform: translateY(110vh); }
+    100% { transform: translateY(-120vh); }
+}
+
+@keyframes balloonSway {
+    0% { transform: rotate(-6deg) translateX(-5px); }
+    100% { transform: rotate(6deg) translateX(5px); }
+}
+
+@keyframes stringSway {
+    0% { transform: rotate(-3deg); }
+    100% { transform: rotate(3deg); }
+}
+
+/* --- GŁÓWNA KARTA --- */
+.love-card {
+    background: var(--glass-bg);
+    border: 2px solid rgba(255, 182, 193, 0.6);
+    border-radius: 30px;
+    padding: 30px 25px;
+    width: 90%;
+    max-width: 460px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(255, 101, 163, 0.3);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    z-index: 10;
+    animation: cardFloat 4s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* Nawigacja zakładkowa */
+.card-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 5px;
+    border-radius: 15px;
+}
+
+.tab-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    color: #8c3b53;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.3s;
+}
+
+.tab-btn.active {
+    background: white;
+    color: var(--dark-pink);
+    box-shadow: 0 4px 10px rgba(255, 101, 163, 0.15);
+}
+
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+/* Elementy nagłówka */
+.main-heart {
+    font-size: 3.5rem;
+    display: inline-block;
+    animation: heartBeat 1.2s infinite cubic-bezier(0.215, 0.610, 0.355, 1);
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    30% { transform: scale(1.15); }
+    60% { transform: scale(1.05); }
+}
+
+h1 {
+    font-family: 'Caveat', cursive;
+    font-size: 3rem;
+    color: var(--dark-pink);
+    margin-bottom: 15px;
+}
+
+/* Wyznania miłosne Box */
+.message-box {
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    padding: 25px 20px;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed var(--main-pink);
+    margin-bottom: 20px;
+}
+
+.reason-text {
+    font-size: 1.15rem;
+    color: var(--text-color);
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.anim-pop { animation: textPop 0.3s ease-out forwards; }
+@keyframes textPop { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+/* Przyciski */
+.action-area { display: flex; flex-direction: column; gap: 10px; }
+
+.btn-love {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(45deg, var(--main-pink), var(--dark-pink));
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 51, 133, 0.2);
+    transition: all 0.2s;
+}
+
+.btn-love:hover { transform: scale(1.02); box-shadow: 0 6px 18px rgba(255, 51, 133, 0.4); }
+.btn-love:active { transform: scale(0.98); }
+.btn-sparkle { background: linear-gradient(45deg, #ff80b3, #ff4d94); }
+
+/* --- MINIGRA: ŁAPACZ SERC --- */
+.game-info {
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+#game-score {
+    color: var(--dark-pink);
+    font-size: 1.3rem;
+}
+
+#game-status {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 2px;
+}
+
+.game-arena {
+    width: 100%;
+    height: 220px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(255, 101, 163, 0.2);
+    margin-bottom: 15px;
+}
+
+.game-basket {
+    position: absolute;
+    bottom: 10px;
+    left: 45%;
+    font-size: 2.2rem;
+    transition: left 0.1s ease-out;
+    pointer-events: none;
+}
+
+.falling-item {
+    position: absolute;
+    font-size: 1.6rem;
+    pointer-events: none;
+    animation: fallDown var(--speed) linear forwards;
+}
+
+@keyframes fallDown {
+    0% { transform: translateY(-30px); }
+    100% { transform: translateY(240px); }
+}
+
+.game-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-game-ctrl {
+    background: white;
+    border: 1px solid rgba(255, 101, 163, 0.3);
+    font-size: 1.3rem;
+    padding: 10px 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-game-ctrl:active { background: var(--light-pink); }
+
+/* Efekty cząsteczkowe serc na ekranie */
+.floating-heart {
+    position: absolute;
+    font-size: var(--size);
+    color: var(--color);
+    pointer-events: none;
+    z-index: 5;
+    animation: flyUp var(--duration) ease-out forwards;
+}
+
+@keyframes flyUp {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-120vh) translateX(var(--drift)) rotate(var(--rotation)); opacity: 0; }
+}
+
+.love-timer {
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.4);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: #8c3b53;
+    font-weight: 700;
+    z-index: 10;
+}
